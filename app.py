@@ -26,10 +26,11 @@ from threadpoolctl import threadpool_limits
 
 import algorithmes as A
 import metriques as M
+from pretraitement import lire_arff
 
 DOSSIER = Path(__file__).parent
 DOSSIER_DATA = DOSSIER / "data"
-IMPORT = "Importer un CSV…"
+IMPORT = "Importer un dataset…"
 
 # ---------------------------------------------------------------------------
 # Apparence : une palette sobre, la même dans tous les graphiques
@@ -307,14 +308,17 @@ with st.sidebar:
     choix_jeu = st.selectbox("Jeu de données", jeux + [IMPORT], key="jeu")
     col_classe = "classe"
     if choix_jeu == IMPORT:
-        fichier = st.file_uploader("Fichier CSV déjà prétraité", type="csv")
+        fichier = st.file_uploader("Fichier CSV, TXT ou ARFF déjà prétraité", type=["csv", "txt", "arff"])
         if fichier is None:
             html("<div class='entete-titre'>Interface</div>")
-            st.info("Importe un fichier CSV dans la barre de gauche. Il doit être déjà prétraité : "
+            st.info("Importe un fichier CSV, TXT ou ARFF dans la barre de gauche. Il doit être déjà prétraité : "
                     "colonnes numériques, sans valeurs manquantes.")
             st.stop()
         nom_jeu = Path(fichier.name).stem
-        df = pd.read_csv(fichier, sep=None, engine="python")
+        if fichier.name.lower().endswith(".arff"):
+            df = lire_arff(fichier)
+        else:
+            df = pd.read_csv(fichier, sep=None, engine="python")
         options = ["(aucune)"] + list(df.columns)
         defaut = options.index("classe") if "classe" in df.columns else len(options) - 1
         col_classe = st.selectbox("Colonne de classe", options, index=defaut)

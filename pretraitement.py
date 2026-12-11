@@ -32,9 +32,19 @@ MIN_EXEMPLES_PAR_CLASSE = 3
 
 def lire_arff(chemin):
     """Lit un fichier ARFF simple (Weka) et renvoie un DataFrame.
+    `chemin` est un chemin ou un fichier téléversé (ex. UploadedFile Streamlit).
     Les « ? » deviennent des valeurs manquantes (NaN)."""
+    if hasattr(chemin, "read"):
+        chemin.seek(0)
+        contenu = chemin.read()
+        if isinstance(contenu, bytes):
+            contenu = contenu.decode("latin-1")
+        texte = contenu.splitlines()
+    else:
+        with open(chemin, encoding="latin-1") as f:
+            texte = f.read().splitlines()
     noms, lignes, dans_data = [], [], False
-    for ligne in open(chemin, encoding="latin-1"):
+    for ligne in texte:
         s = ligne.strip()
         if not s or s.startswith("%"):
             continue
