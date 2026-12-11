@@ -368,7 +368,7 @@ DEFAUTS = {
     "ag_k": k_defaut, "ag_liaison": "ward",
     "di_k": k_defaut, "di_dist": "euclidean",
     "db_min": 5, "db_dist": "euclidean",
-    "sup_test": 0.3, "sup_plis": 5, "sup_moy": "macro",
+    "sup_test": 0.2, "sup_plis": 5, "sup_moy": "macro",
     "knn_k": 5, "knn_dist": "euclidean", "knn_poids": "uniform", "nb_vs": -9,
     "dim": "2D", "proj": "ACP", "centres": True, "filtre": list(classes),
 }
